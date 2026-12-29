@@ -6,7 +6,7 @@
 
 키보드와 마우스로 플레이하는 한국어 싱글 플레이 액션 게임입니다. 잠수사의 왼손은 물살을 가르고 오른손은 작살을 겨눕니다. 날아오는 탄을 받아 편지로 바꾸고, 커서로 다음 수신인을 정하세요.
 
-**[실행 파일 받기](https://github.com/hwanghj09/abyssal-post/releases/latest)** · **[기획서와 전투 설계 (스포일러)](docs/design.md)** · **[Windows 빌드](desktop/README.md)**
+**[PC 브라우저로 바로 플레이](https://hwanghj09.github.io/abyssal-post/)** · **[실행 파일 받기](https://github.com/hwanghj09/abyssal-post/releases/latest)** · **[기획서와 전투 설계 (스포일러)](docs/design.md)** · **[Windows 빌드](desktop/README.md)**
 
 ## 시작하기
 
@@ -52,6 +52,18 @@ node test/campaign.cjs 1337 --assist --slow
 - `test/campaign.cjs`는 적과 투사체의 위치를 읽고 이동, 조준, 발사, 패링, 회피, 발송 입력만 보내는 자동 플레이입니다. 실제 경과 시간 1초를 120회로 나눠 계산하고, 각 임무의 성공, 모든 보스의 3단계 진입, 총 플레이 시간, 숨은 결말 조건을 검사합니다. 프레임 렌더링을 생략하므로 테스트는 실제 플레이보다 빠릅니다.
 - 브라우저 테스트에는 Playwright가 필요합니다. `npm install --no-save --package-lock=false playwright` 및 `npx playwright install chromium` 후 `node test/smoke.cjs`를 실행합니다. 이미 설치된 Chromium을 쓰려면 `CHROME` 환경 변수에 실행 경로를 지정하세요. 중간 지점과 엔딩에는 별도 저장 데이터를 사용합니다. 테스트용 브라우저에서만 동작합니다.
 - 화면은 1280×720을 기준으로 비율을 유지합니다. 전투는 고정 120Hz로 계산하고 실시간 렌더링은 모니터 주사율에 맞춥니다. 실제 프레임률은 하드웨어와 브라우저 설정에 따라 달라집니다.
+
+## GitHub Pages 배포
+
+`main`에 푸시하면 [배포 워크플로](.github/workflows/pages.yml)가 전투와 캠페인 테스트를 실행하고 게임에 필요한 파일만 `dist/pages/`에 모아 게시합니다. GitHub Actions에서 **Deploy Abyssal Post to GitHub Pages**를 선택해 `main`에서 수동으로 다시 실행할 수도 있습니다. 다운로드 브랜치와 기존 릴리스는 변경하지 않습니다.
+
+Playwright와 Chromium이 설치된 환경에서 아래 명령으로 로컬 사이트와 실제 배포 주소를 검증할 수 있습니다. 배포된 파일과 비교할 때는 같은 커밋을 체크아웃하세요.
+
+```sh
+node tools/pages.mjs
+node test/pages.cjs
+node test/pages.cjs https://hwanghj09.github.io/abyssal-post/
+```
 
 ## 제작 자료
 

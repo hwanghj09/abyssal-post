@@ -4,6 +4,7 @@
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const {createHash} = require('node:crypto');
 const path = require('node:path');
 const http = require('node:http');
 const {once} = require('node:events');
@@ -57,9 +58,15 @@ async function verify(base) {
     assert.equal(info.saved,0);
     for (const file of files) {
       if (file.startsWith('src/') || /\.(woff2|png)$/.test(file)) assert(loaded.has(file),file);
-      const res = file==='index.html' ? response : await page.request.get(base+file);
-      assert.equal(res.status(),200,file);
-      assert((await res.body()).equals(fs.readFileSync(path.join(root,file))),file+' bytes');
+      // Fetch inside Chromium so the same DNS and proxy settings apply as in play.
+      const local = fs.readFileSync(path.join(root,file));
+      const digest = await page.evaluate(async file => {
+        const response = await fetch(file);
+        if (!response.ok) throw new Error(file+' HTTP '+response.status);
+        const bytes = await crypto.subtle.digest('SHA-256',await response.arrayBuffer());
+        return Array.from(new Uint8Array(bytes), b=>b.toString(16).padStart(2,'0')).join('');
+      },file);
+      assert.equal(digest,createHash('sha256').update(local).digest('hex'),file+' bytes');
       if (file.endsWith('.mp3')) {
         const duration = await page.evaluate(async file => {
           const audio = new Audio();

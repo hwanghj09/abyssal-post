@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#021528">
+<title>심해 우편국 · ABYSSAL POST</title>
+<style>
+@font-face{font-family:Post;src:url('assets/Galmuri11.woff2') format('woff2');font-weight:400}
+@font-face{font-family:Post;src:url('assets/Galmuri11-Bold.woff2') format('woff2');font-weight:700}
+*{box-sizing:border-box}
+html,body{background:#010911;margin:0;width:100%;height:100%;overflow:hidden;user-select:none}
+body{display:grid;place-items:center;font:18px Post,sans-serif;color:#f7fafb}
+canvas{display:block;width:min(100vw,177.7777778vh);height:min(56.25vw,100vh);outline:0;cursor:none}
+#loading{position:absolute;pointer-events:none;letter-spacing:4px}
+</style>
+</head>
+<body>
+<canvas id="screen" width="1280" height="720" tabindex="0" aria-label="심해 우편국. 방향키로 메뉴 이동, 엔터로 선택, ESC로 뒤로 가기."></canvas>
+<div id="loading">우편 선적 중…</div>
+<img id="art" src="assets/harbor.png" hidden alt="">
+<script src="src/world.js"></script>
+<script src="src/sprites.js"></script>
+<script src="src/sfx.js"></script>
+<script src="src/story.js"></script>
+<script src="src/battle.js"></script>
+<script src="src/render.js"></script>
+<script src="src/menu.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
